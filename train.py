@@ -43,7 +43,7 @@ def build_model():
     return tf.keras.Model(inputs, layers.Dense(len(LABELS), activation="softmax")(x))
 
 
-def fit(X, y):
+def fit(X, y, callbacks=None):
     tf.keras.backend.clear_session()
     tf.keras.utils.set_random_seed(SEED)
     model = build_model()
@@ -51,7 +51,8 @@ def fit(X, y):
     model.compile(tf.keras.optimizers.Adam(tf.keras.optimizers.schedules.CosineDecay(1.5e-3, steps)),
                   "sparse_categorical_crossentropy", metrics=["accuracy"])
     w = compute_class_weight("balanced", classes=np.arange(len(LABELS)), y=y)
-    model.fit(X, y, epochs=EPOCHS, batch_size=BATCH, sample_weight=w[y].astype("float32"), verbose=0)
+    model.fit(X, y, epochs=EPOCHS, batch_size=BATCH, sample_weight=w[y].astype("float32"), verbose=0,
+              callbacks=callbacks)
     return model
 
 

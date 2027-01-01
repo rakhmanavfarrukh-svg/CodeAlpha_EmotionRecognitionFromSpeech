@@ -20,6 +20,14 @@ Many published projects report 90% or more on this dataset. Scores like that oft
 
 ![Confusion matrices](results/confusion_matrix.png)
 
+## Watch it learn
+
+![CNN + BiLSTM training](results/training.gif)
+
+Left: the confusion matrix on two speakers the network has never heard, after every epoch. Right: accuracy on training speakers keeps climbing to 93%, while unseen speakers level off below 70%. That gap is overfitting, the main difficulty with a dataset this small.
+
+This is fold 1 of 5, which ends at 68%. The average over all five folds is the 61% in the table. [MP4 version](results/training.mp4). Made by `visualize_training.py`.
+
 ## How it works
 
 1. **Audio**: resampled to 16 kHz, silence trimmed, peak normalised.
